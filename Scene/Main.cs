@@ -9,7 +9,11 @@ public partial class Main : Node
 		var tracker = GetNode<AppTracker>("AppTracker");
 		var mascot = GetNode<Mascot>("Mascot");
 
-		tracker.AppChanged += mascot.OnAppChanged;
+		var counter = GetNode<FocusCounter>("FocusCounter");
+
+		tracker.AppChanged += (name, title) =>
+			counter.Category = AppClassifier.Classify(name, title);
+		counter.Ticked += mascot.ShowStatus;
 
 		MoveToBottomRight();
 	}

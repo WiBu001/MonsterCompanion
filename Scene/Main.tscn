@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bnws3knpjabkh" path="res://Scene/Main.cs" id="1_djkur"]
 [ext_resource type="Script" uid="uid://wsi1hhg52ous" path="res://Feature/Tracker/AppTracker.cs" id="1_xhtwi"]
 [ext_resource type="PackedScene" uid="uid://fkn07nsdvaeo" path="res://Feature/Mascot/Mascot.tscn" id="3_h175a"]
+[ext_resource type="Script" uid="uid://dviaa4gyffmnq" path="res://Feature/Rewards/FocusCounter.cs" id="4_h175a"]
 
 [node name="Main" type="Node2D" unique_id=616062500]
 script = ExtResource("1_djkur")
@@ -11,3 +12,6 @@ script = ExtResource("1_djkur")
 script = ExtResource("1_xhtwi")
 
 [node name="Mascot" parent="." unique_id=207106798 instance=ExtResource("3_h175a")]
+
+[node name="FocusCounter" type="Node" parent="." unique_id=809871759]
+script = ExtResource("4_h175a")

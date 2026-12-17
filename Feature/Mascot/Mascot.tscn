@@ -5,11 +5,22 @@
 [node name="Mascot" type="Node2D" unique_id=616062500]
 script = ExtResource("1_s6fgd")
 
-[node name="Label" type="Label" parent="." unique_id=1437411798]
-offset_top = 150.0
+[node name="Status" type="Label" parent="." unique_id=753945318]
+offset_top = 6.0
 offset_right = 240.0
-offset_bottom = 176.0
+offset_bottom = 32.0
 theme_override_constants/outline_size = 6
 text = "Watching..."
 horizontal_alignment = 1
 clip_text = true
+
+[node name="Dialogue" type="Label" parent="." unique_id=1437411798]
+custom_minimum_size = Vector2(240, 0)
+custom_maximum_size = Vector2(0, 0)
+offset_top = 150.0
+offset_right = 240.0
+offset_bottom = 198.0
+theme_override_constants/outline_size = 6
+text = "Watching..."
+horizontal_alignment = 1
+autowrap_mode = 2

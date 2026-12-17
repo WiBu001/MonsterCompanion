@@ -7,7 +7,11 @@ public partial class Mascot : Node2D
 	private const float DragDistance = 6f;
 	private static readonly Vector2 Center = new(120, 90);
 
-	private Label _label;
+	private Label _status;
+	private Label _dialogue;
+	private Timer _dialogueTimer;
+	private string _lastStatus = "";
+
 	private bool _pressed;
 	private bool _dragging;
 	private ulong _pressTime;
@@ -16,7 +20,13 @@ public partial class Mascot : Node2D
 
 	public override void _Ready()
 	{
-		_label = GetNode<Label>("Label");
+		_status = GetNode<Label>("Status");
+		_dialogue = GetNode<Label>("Dialogue");
+		_dialogue.Text = "";
+
+		_dialogueTimer = new Timer { WaitTime = 3.0, OneShot = true };
+		_dialogueTimer.Timeout += () => _dialogue.Text = "";
+		AddChild(_dialogueTimer);
 	}
 
 	public override void _Draw()
@@ -41,7 +51,7 @@ public partial class Mascot : Node2D
 		else if (!click.Pressed && _pressed)
 		{
 			_pressed = false;
-			if (!_dragging) _label.Text = "Hi!";
+			if (!_dragging) Say("Hi!");
 		}
 	}
 
@@ -56,9 +66,26 @@ public partial class Mascot : Node2D
 		if (_dragging) GetWindow().Position = _pressWindow + moved;
 	}
 
-	public void OnAppChanged(string processName, string title)
+	public void ShowStatus(string status, int seconds)
 	{
-		AppCategory category = AppClassifier.Classify(processName, title);
-		_label.Text = $"{category}: {processName}";
+		_status.Text = $"{status} {seconds / 60:00}:{seconds % 60:00}";
+
+		// Speak only when the status changes, not every second
+		if (status == _lastStatus) return;
+		_lastStatus = status;
+
+		Say(status switch
+		{
+			"Work" => "Let's focus!",
+			"Distraction" => "*yawn*",
+			"Away" => "Zzz...",
+			_ => "Hmm?"
+		});
+	}
+
+	private void Say(string line)
+	{
+		_dialogue.Text = line;
+		_dialogueTimer.Start();
 	}
 }
