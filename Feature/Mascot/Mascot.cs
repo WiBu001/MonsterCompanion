@@ -2,6 +2,8 @@ using Godot;
 
 public partial class Mascot : Node2D
 {
+	[Signal] public delegate void RightClickedEventHandler();
+
 	private const float Radius = 50f;
 	private const ulong HoldMs = 300;
 	private const float DragDistance = 6f;
@@ -38,6 +40,13 @@ public partial class Mascot : Node2D
 
 	public override void _UnhandledInput(InputEvent @event)
 	{
+		if (@event is InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true } right
+			&& right.Position.DistanceTo(Center) <= Radius)
+		{
+			EmitSignal(SignalName.RightClicked);
+			return;
+		}
+
 		if (@event is not InputEventMouseButton { ButtonIndex: MouseButton.Left } click) return;
 
 		if (click.Pressed && click.Position.DistanceTo(Center) <= Radius)
@@ -68,7 +77,7 @@ public partial class Mascot : Node2D
 
 	public void ShowStatus(string status, int seconds, int gems)
 	{
- 		_status.Text = $"{status} {seconds / 60:00}:{seconds % 60:00} | {gems} gems";
+		_status.Text = $"{status} {seconds / 60:00}:{seconds % 60:00} | {gems} gems";
 
 		// Speak only when the status changes, not every second
 		if (status == _lastStatus) return;
