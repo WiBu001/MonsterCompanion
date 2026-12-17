@@ -7,7 +7,7 @@
 script = ExtResource("1")
 Id = "Sprig"
 DisplayName = "Sprig"
-Element = 2
+Habit = "Makes flowers bloom"
 Rarity = ExtResource("2")
 Attack = 17
 Health = 85

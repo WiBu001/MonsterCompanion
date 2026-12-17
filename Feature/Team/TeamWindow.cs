@@ -7,7 +7,7 @@ public partial class TeamWindow : Window
     public TeamWindow()
     {
         Title = "Team";
-        Size = new Vector2I(320, 200);
+        Size = new Vector2I(320, 240);
         MinSize = Size;
         MaxSize = Size;
         Unresizable = true;
@@ -49,7 +49,7 @@ public partial class TeamWindow : Window
             if (data.Creatures.TryGetValue(creature.Id, out int shards))
             {
                 owned++;
-                text = $"{creature.DisplayName} ({creature.Element}, {creature.Rarity.DisplayName})  shards: {shards}";
+                text = $"{creature.DisplayName} ({creature.Rarity.DisplayName})  shards: {shards}\n{creature.Habit}";
             }
 
             _list.AddChild(new Label { Text = text, HorizontalAlignment = HorizontalAlignment.Center });

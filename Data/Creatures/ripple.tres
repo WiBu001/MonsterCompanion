@@ -7,7 +7,7 @@
 script = ExtResource("1")
 Id = "Ripple"
 DisplayName = "Ripple"
-Element = 1
+Habit = "Blows bubbles"
 Rarity = ExtResource("2")
 Attack = 13
 Health = 65
