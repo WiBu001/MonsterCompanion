@@ -1,12 +1,11 @@
-using System;
 using System.Runtime.InteropServices;
 using Godot;
 
 public partial class FocusCounter : Node
 {
-    [Signal] public delegate void TickedEventHandler(string category, int focusSeconds);
+    [Signal] public delegate void TickedEventHandler(string status);
 
-    private const uint IdleLimitMs = 30_000; // 3 minutes
+    private const uint IdleLimitMs = 30_000; // 30 seconds
 
     [StructLayout(LayoutKind.Sequential)]
     private struct LastInputInfo
@@ -20,8 +19,6 @@ public partial class FocusCounter : Node
 
     public AppCategory Category { get; set; } = AppCategory.Neutral;
 
-    private int _focusSeconds;
-
     public override void _Ready()
     {
         var timer = new Timer { WaitTime = 1.0, Autostart = true };
@@ -31,11 +28,8 @@ public partial class FocusCounter : Node
 
     private void Tick()
     {
-        bool idle = IsIdle();
-        if (Category == AppCategory.Work && !idle) _focusSeconds++;
-
-        string status = idle ? "Away" : Category.ToString();
-        EmitSignal(SignalName.Ticked, status, _focusSeconds);
+        string status = IsIdle() ? "Away" : Category.ToString();
+        EmitSignal(SignalName.Ticked, status);
     }
 
     private static bool IsIdle()

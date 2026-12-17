@@ -1,21 +1,47 @@
+using System;
 using Godot;
 
 public partial class Main : Node
 {
 	private const int Margin = 12;
+	private const int SaveEverySeconds = 10;
+
+	private Wallet _wallet;
+	private Mascot _mascot;
+	private int _unsavedSeconds;
 
 	public override void _Ready()
 	{
 		var tracker = GetNode<AppTracker>("AppTracker");
-		var mascot = GetNode<Mascot>("Mascot");
-
 		var counter = GetNode<FocusCounter>("FocusCounter");
+		_mascot = GetNode<Mascot>("Mascot");
+		_wallet = new Wallet(SaveService.Load());
 
 		tracker.AppChanged += (name, title) =>
 			counter.Category = AppClassifier.Classify(name, title);
-		counter.Ticked += mascot.ShowStatus;
+		counter.Ticked += OnTicked;
 
 		MoveToBottomRight();
+	}
+
+	public override void _ExitTree()
+	{
+		if (_wallet != null) SaveService.Save(_wallet.Data);
+	}
+
+	private void OnTicked(string status)
+	{
+		int bonus = _wallet.Tick(status == "Work", DateTime.Now);
+
+		_mascot.ShowStatus(status, _wallet.Data.TodaySeconds, _wallet.Data.Gems);
+		if (bonus > 0) _mascot.Say($"Bonus! +{bonus} gems");
+
+		_unsavedSeconds++;
+		if (_unsavedSeconds >= SaveEverySeconds || bonus > 0)
+		{
+			SaveService.Save(_wallet.Data);
+			_unsavedSeconds = 0;
+		}
 	}
 
 	private void MoveToBottomRight()

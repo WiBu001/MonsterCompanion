@@ -66,9 +66,9 @@ public partial class Mascot : Node2D
 		if (_dragging) GetWindow().Position = _pressWindow + moved;
 	}
 
-	public void ShowStatus(string status, int seconds)
+	public void ShowStatus(string status, int seconds, int gems)
 	{
-		_status.Text = $"{status} {seconds / 60:00}:{seconds % 60:00}";
+ 		_status.Text = $"{status} {seconds / 60:00}:{seconds % 60:00} | {gems} gems";
 
 		// Speak only when the status changes, not every second
 		if (status == _lastStatus) return;
@@ -83,7 +83,7 @@ public partial class Mascot : Node2D
 		});
 	}
 
-	private void Say(string line)
+	public void Say(string line)
 	{
 		_dialogue.Text = line;
 		_dialogueTimer.Start();
