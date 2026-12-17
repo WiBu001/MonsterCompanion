@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bdiv1lw8po8ef"]
+
+[ext_resource type="Script" uid="uid://bnws3knpjabkh" path="res://Scene/Main.cs" id="1_djkur"]
+[ext_resource type="Script" uid="uid://wsi1hhg52ous" path="res://Feature/Tracker/AppTracker.cs" id="1_xhtwi"]
+[ext_resource type="PackedScene" uid="uid://fkn07nsdvaeo" path="res://Feature/Mascot/Mascot.tscn" id="3_h175a"]
+
+[node name="Main" type="Node2D" unique_id=616062500]
+script = ExtResource("1_djkur")
+
+[node name="AppTracker" type="Node" parent="." unique_id=808807953]
+script = ExtResource("1_xhtwi")
+
+[node name="Mascot" parent="." unique_id=207106798 instance=ExtResource("3_h175a")]

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://fkn07nsdvaeo"]
+
+[ext_resource type="Script" uid="uid://b8u1ge5lrfhjo" path="res://Feature/Mascot/Mascot.cs" id="1_s6fgd"]
+
+[node name="Mascot" type="Node2D" unique_id=616062500]
+script = ExtResource("1_s6fgd")
+
+[node name="Label" type="Label" parent="." unique_id=1437411798]
+offset_top = 150.0
+offset_right = 240.0
+offset_bottom = 176.0
+theme_override_constants/outline_size = 6
+text = "Watching..."
+horizontal_alignment = 1
+clip_text = true
