@@ -1,38 +1,47 @@
 using System;
+using System.Linq;
 
 public static class Gacha
 {
     public const int Cost = 100;
     private const int PityLimit = 30;
 
-    // Placeholders, one per rarity. These move to .tres files later.
-    private const string Common = "Embi";
-    private const string Rare = "Ripple";
-    private const string Epic = "Sprig";
-
     // Returns the dialogue line to show
     public static string Pull(SaveData data)
     {
         if (data.Gems < Cost) return $"Need {Cost - data.Gems} more gems";
+        if (CreatureLibrary.All.Count == 0) return "No creatures found";
+
         data.Gems -= Cost;
         data.PullsSinceEpic++;
 
-        int roll = Random.Shared.Next(100); // 0 to 99
-        string creature;
-        if (data.PullsSinceEpic >= PityLimit || roll < 5) creature = Epic;       // 5%
-        else if (roll < 30) creature = Rare;                                     // 25%
-        else creature = Common;                                                  // 70%
+        // Pick a rarity by weight, then a creature of that rarity
+        var rarities = CreatureLibrary.All.Select(c => c.Rarity).Distinct().ToList();
 
-        if (creature == Epic) data.PullsSinceEpic = 0;
+        if (data.PullsSinceEpic >= PityLimit && rarities.Any(r => r.CountsForPity))
+            rarities = rarities.Where(r => r.CountsForPity).ToList();
 
-        // The value is the number of shards from duplicates
-        if (data.Creatures.TryGetValue(creature, out int shards))
+        double roll = Random.Shared.NextDouble() * rarities.Sum(r => r.DropWeight);
+        var rarity = rarities[^1];
+        foreach (var candidate in rarities)
         {
-            data.Creatures[creature] = shards + 1;
-            return $"{creature} again! +1 shard";
+            roll -= candidate.DropWeight;
+            if (roll < 0) { rarity = candidate; break; }
         }
 
-        data.Creatures[creature] = 0;
-        return $"New: {creature}!";
+        var pool = CreatureLibrary.All.Where(c => c.Rarity == rarity).ToList();
+        CreatureData creature = pool[Random.Shared.Next(pool.Count)];
+
+        if (rarity.CountsForPity) data.PullsSinceEpic = 0;
+
+        // The value is the number of shards from duplicates
+        if (data.Creatures.TryGetValue(creature.Id, out int shards))
+        {
+            data.Creatures[creature.Id] = shards + 1;
+            return $"{creature.DisplayName} again! +1 shard";
+        }
+
+        data.Creatures[creature.Id] = 0;
+        return $"New: {creature.DisplayName}!";
     }
 }
