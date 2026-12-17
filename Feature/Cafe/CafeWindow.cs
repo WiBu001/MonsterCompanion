@@ -26,7 +26,7 @@ public partial class CafeWindow : Window
 
     public override void _Ready()
     {
-        _scene = new Control();
+        _scene = new Control { TextureFilter = CanvasItem.TextureFilterEnum.Nearest }; // sharp pixels
         _scene.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
         _scene.Draw += DrawScene;
         AddChild(_scene);
@@ -91,6 +91,38 @@ public partial class CafeWindow : Window
 
     private void DrawResident(CreatureData creature, Vector2 at, bool asleep)
     {
+        if (!DrawSprite(creature, at, asleep)) DrawPlaceholder(creature, at, asleep);
+
+        // Water covering the lower half
+        _scene.DrawRect(new Rect2(at.X - 30, at.Y + 6, 60, 22), new Color("7fc8d0d0"));
+
+        if (asleep) Text("z", at + new Vector2(18, -24), 20);
+        Text(creature.DisplayName, new Vector2(at.X - 40, 196), 80);
+    }
+
+    // Sheet layout: one row, frames 1-4 idle, frames 5-6 sleep
+    private bool DrawSprite(CreatureData creature, Vector2 at, bool asleep)
+    {
+        string path = $"res://Assets/Creatures/{creature.Id.ToLower()}.png";
+        if (!ResourceLoader.Exists(path)) return false;
+
+        var sheet = GD.Load<Texture2D>(path);
+        float width = sheet.GetWidth() / 6f;
+        float height = sheet.GetHeight();
+
+        int frame = asleep ? 4 + (int)(_time * 1.5f) % 2 : (int)(_time * 4) % 4;
+
+        // Whole-number scaling keeps pixel art crisp
+        int scale = Mathf.Max(1, (int)(64 / width));
+        var size = new Vector2(width, height) * scale;
+        var target = new Rect2((at + new Vector2(-size.X / 2, 12 - size.Y)).Round(), size);
+
+        _scene.DrawTextureRectRegion(sheet, target, new Rect2(frame * width, 0, width, height));
+        return true;
+    }
+
+    private void DrawPlaceholder(CreatureData creature, Vector2 at, bool asleep)
+    {
         Color color = creature.Id switch
         {
             "Embi" => new Color("ef6a3a"),
@@ -107,12 +139,6 @@ public partial class CafeWindow : Window
             if (asleep) _scene.DrawLine(eye - new Vector2(4, 0), eye + new Vector2(4, 0), ink, 2);
             else _scene.DrawCircle(eye, 3, ink);
         }
-
-        // Water covering the lower half
-        _scene.DrawRect(new Rect2(at.X - 30, at.Y + 6, 60, 22), new Color("7fc8d0d0"));
-
-        if (asleep) Text("z", at + new Vector2(18, -24), 20);
-        Text(creature.DisplayName, new Vector2(at.X - 40, 196), 80);
     }
 
     private void Text(string text, Vector2 at, float width) =>
