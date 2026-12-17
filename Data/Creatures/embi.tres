@@ -1,13 +1,70 @@
-[gd_resource type="Resource" script_class="CreatureData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="CreatureData" format=3 uid="uid://bqmien6tf2m8l"]
 
-[ext_resource type="Script" path="res://Feature/Creatures/CreatureData.cs" id="1"]
+[ext_resource type="Script" uid="uid://ce27nq8i6mate" path="res://Feature/Creatures/CreatureData.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://bfasho1u03w78" path="res://Assets/Creatures/embi.png" id="1_5emxd"]
 [ext_resource type="Resource" path="res://Data/Rarities/common.tres" id="2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ctt0b"]
+atlas = ExtResource("1_5emxd")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bk0es"]
+atlas = ExtResource("1_5emxd")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w31xy"]
+atlas = ExtResource("1_5emxd")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncclu"]
+atlas = ExtResource("1_5emxd")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dghgo"]
+atlas = ExtResource("1_5emxd")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8oxg7"]
+atlas = ExtResource("1_5emxd")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ejusq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ctt0b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bk0es")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w31xy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ncclu")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dghgo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8oxg7")
+}],
+"loop": 1,
+"name": &"sleep",
+"speed": 2.0
+}]
 
 [resource]
 script = ExtResource("1")
 Id = "Embi"
 DisplayName = "Embi"
 Habit = "Naps on a warm rock"
+Frames = SubResource("SpriteFrames_ejusq")
 Rarity = ExtResource("2")
 Attack = 10
 Health = 50
