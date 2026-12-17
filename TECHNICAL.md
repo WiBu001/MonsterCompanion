@@ -16,7 +16,7 @@ One process. The tracker sends events and the other modules react.
 | Lock and full screen | Pause or hide | SessionSwitch event, SHQueryUserNotificationState |
 | Rewards | Sessions, gems, daily cap, streak | Plain C#, testable without the game |
 | Mascot | Animation state, click and drag | State machine fed by the tracker |
-| Game | Battle, team, evolution, gacha | Godot scenes |
+| Game | Hot spring café, collection, evolution, gacha | Godot scenes |
 | Windows | Floating windows | Native subwindows: borderless, transparent, always on top, unfocusable |
 | Save | Settings and progress | JSON file, written to a temporary file then swapped in |
 
@@ -32,7 +32,7 @@ One process. The tracker sends events and the other modules react.
 
 ## Saved data
 
-App categories, excluded apps, daily focus totals, streak, gems, gold, pity count, owned creatures and shards, team, window positions.
+App categories, excluded apps, daily focus totals, streak, gems, pity count, café coins, gifts, decorations, owned creatures and shards, window positions.
 
 ## First prototype
 

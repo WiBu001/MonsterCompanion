@@ -1,4 +1,4 @@
-# MonsterCompanion: Game Design Document (v0.1)
+# MonsterCompanion: Game Design Document (v0.3)
 
 ## Goal and principles
 
@@ -10,13 +10,13 @@ MonsterCompanion makes focused work visible and satisfying. Time in work apps ea
 
 ## Core loop
 
-Work in a Work app, earn gems, pull creatures during breaks, evolve your team and watch it battle.
+Work in a Work app, earn gems, pull new residents during breaks and watch them enjoy your Hot Spring Café. It is there to be cozy and cute, with nothing to lose.
 
 ## Focus rules
 
 - Each app is marked Work, Neutral or Distraction. New apps start as Neutral.
 - Only Work apps earn. Switching away for under 60 seconds does not break a session.
-- Earning pauses after 3 minutes without input, or when the PC is locked.
+- Earning pauses after 30 seconds without input, or when the PC is locked.
 - A pause tracking button and an excluded apps list are available.
 - Later: classify browser tabs by window title.
 
@@ -41,17 +41,51 @@ Work in a Work app, earn gems, pull creatures during breaks, evolve your team an
 
 ## Creatures
 
-All designs are original. Digimon is the reference for evolution, Pokémon for types and collecting.
+All designs are original. Creatures have no elements or weaknesses. Each has a Habit, shown in the Team window.
 
-- Types: Fire beats Plant, Plant beats Water, Water beats Fire.
-- Stages: Baby, Rookie, Champion. Evolving needs a level and shards.
-- You choose one starter. The rest come from the gacha.
+| Rarity | What you see | Coin bonus | Gifts |
+| --- | --- | --- | --- |
+| Common | Idle and sleep animations | None | No |
+| Rare | Also a signature habit | +10% | Yes |
+| Epic | Also a scene effect (lanterns, snow, fireflies) | +25% | Yes, special ones |
+
+- Three stages: Baby, Rookie, Champion. Evolving needs shards.
 - A collection book shows owned creatures and silhouettes of missing ones.
-- First version: 9 creatures, 3 of each type (27 sprites plus animations).
+- First version: 3 creatures, one per rarity.
 
-## Battle
+## Café coins
 
-A team of up to 3 creatures walks and fights automatically and earns gold. Gold buys upgrades. Gems come only from focus.
+- The café earns 1 coin per focus minute, up to the daily 360 minute limit.
+- Each owned Rare or Epic adds its bonus once (duplicates don't stack), up to +100% in total.
+- Coins buy decorations and later features. They cannot buy pulls. Gems still come only from focus.
+
+## Gifts
+
+- After a completed 25 minute session, a Rare or Epic resident may bring a gift, opened on a break.
+- Starting chance: 25%, at most one gift per day.
+- Gifts are keepsakes kept in a scrapbook. Nothing expires or is lost.
+
+## Hot Spring Café
+
+A small window where owned creatures live. It replaces battles, teams and gold.
+
+| While you are | Creatures |
+| --- | --- |
+| Working | Soak, float and doze quietly |
+| On a break | Gather at the tea counter and can be petted |
+| Distracted | Laze about and yawn |
+| Away | Sleep |
+
+- Nothing gets angry, wilts or runs out.
+- First version: a simple background, with creatures bobbing, wandering and sleeping.
+
+### Later: music room
+
+While music plays (Windows media controls), one creature plays an instrument and the others sway.
+
+### Later: post office
+
+A Windows notification puts a letter in the mailbox, delivered at the next break. Only the arrival is noticed; content is never read or saved. Needs package identity and the user's permission.
 
 ## Mascot: Pip
 
@@ -63,7 +97,7 @@ Pip floats on the desktop, separate from the game windows. Pip is not in the gac
 | 25 unbroken minutes | Jumps and holds up a gem | Bonus |
 | Neutral app | Looks around | Paused |
 | Distraction app for over 60 seconds | Yawns | Paused |
-| No input for 3 minutes, or PC locked | Sleeps | Paused |
+| No input for 30 seconds, or PC locked | Sleeps | Paused |
 | Tracking paused or app excluded | Covers its eyes | Paused |
 
 - Reacts within 2 seconds, after any waiting time in the table.
@@ -72,21 +106,22 @@ Pip floats on the desktop, separate from the game windows. Pip is not in the gac
 
 ## Screens
 
-| Window | Shows | Opens and closes |
+| Window | Shows | Opens from |
 | --- | --- | --- |
-| Battle (about 250 px wide) | Battle, gems, focus time, three buttons | Always open, starts bottom right |
-| Team | Team, levels, evolution, collection | Team button and close button |
-| Gacha | Pulls, drop rates, pity count | Gacha button and close button |
-| Stats | Focus time per app, app categories | Stats button and close button |
-| Mascot | Pip and a status bubble | Always open |
+| Hot Spring Café | Residents, buttons for Gacha, Team and Stats | Always open (until built: Pip's right-click menu) |
+| Gacha | Pulls, drop rates, pity count | Gacha button |
+| Team | Collection, shards, evolution | Team button |
+| Stats | Focus time per app, app categories | Stats button |
+| Mascot | Pip, status and dialogue | Always open |
 
 ## Milestones
 
-1. Tracker: detect the foreground app, classify it, count minutes.
-2. Gems, streak and daily summary.
-3. Pip and the battle window with one team creature and one enemy.
-4. Collection, evolution and gacha.
-5. Two weeks of daily use, then tune the numbers.
+1. Done: tracker, classifier, focus timer.
+2. Done: gems, bonuses and saving (streak not yet).
+3. Done: gacha, collection window, creature data files.
+4. Hot Spring Café window.
+5. Creature art, evolution, Stats window.
+6. Music room, then post office.
 
 ## Success
 
