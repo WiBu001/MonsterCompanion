@@ -10,6 +10,7 @@ public partial class Main : Node
 	private Mascot _mascot;
 	private GachaWindow _gachaWindow;
 	private TeamWindow _teamWindow;
+	private CafeWindow _cafeWindow;
 	private int _unsavedSeconds;
 
 	public override void _Ready()
@@ -31,6 +32,9 @@ public partial class Main : Node
 		_teamWindow = new TeamWindow();
 		AddChild(_teamWindow);
 
+		_cafeWindow = new CafeWindow();
+		AddChild(_cafeWindow);
+
 		AddMascotMenu();
 
 		MoveToBottomRight();
@@ -46,6 +50,7 @@ public partial class Main : Node
 		int bonus = _wallet.Tick(status == "Work", DateTime.Now);
 
 		_mascot.ShowStatus(status, _wallet.Data.TodaySeconds, _wallet.Data.Gems);
+		_cafeWindow.SetStatus(status);
 		if (bonus > 0) _mascot.Say($"Bonus! +{bonus} gems");
 
 		if (_gachaWindow.Visible) _gachaWindow.Refresh(_wallet.Data.Gems);
@@ -64,12 +69,14 @@ public partial class Main : Node
 		var menu = new PopupMenu();
 		menu.AddItem("Gacha", 0);
 		menu.AddItem("Team", 1);
+		menu.AddItem("Café", 2);
 		AddChild(menu);
 
 		menu.IdPressed += id =>
 		{
 			if (id == 0) _gachaWindow.Open(_wallet.Data.Gems);
 			if (id == 1) _teamWindow.Open(_wallet.Data);
+			if (id == 2) _cafeWindow.Open(_wallet.Data);
 		};
 
 		_mascot.RightClicked += () =>
@@ -84,6 +91,7 @@ public partial class Main : Node
 		_gachaWindow.ShowResult(Gacha.Pull(_wallet.Data));
 		_gachaWindow.Refresh(_wallet.Data.Gems);
 		if (_teamWindow.Visible) _teamWindow.Refresh(_wallet.Data);
+		_cafeWindow.Refresh(_wallet.Data);
 		SaveService.Save(_wallet.Data);
 	}
 
